@@ -1,0 +1,60 @@
+*cxrefine.txt*   refine 风格交互的免费 LLM 语法检查 (本地 openai_responses 后端)
+
+作者: cx 生成 (Claude)  |  License: MIT
+
+==============================================================================
+概念 ~
+
+检查 (|CxRefineCheck|) 后, 每条建议 = buffer 内下划线 + 可开卡片。
+卡片聚焦后 a/d/e/n/p/q 直接生效, footer 按钮支持鼠标点击;
+鼠标点击 buffer 里的下划线也会开卡片。光标移出该建议时卡片自动关闭。
+
+==============================================================================
+命令 ~
+
+*:CxRefineCheck*
+        整缓冲检查; 带 range 时检查行范围; visual 模式检查选择 (块选不支持)。
+*:CxRefineShow*    光标处建议开/聚焦卡片。
+*:CxRefineNext*    下一条 (环回), 光标跳过去并开卡片。
+*:CxRefinePrevious*  上一条 (环回)。
+*:CxRefineApply*   应用卡片当前条或光标处建议; 文本已变则拒绝 (stale)。
+*:CxRefineDismiss*  驳回 (仅移除高亮)。
+*:CxRefineApplyAll*  应用全部。
+*:CxRefineCancel*  取消进行中的检查请求。
+*:CxRefineClear*   清空本缓冲全部建议与高亮。
+
+==============================================================================
+<Plug> ~
+
+<Plug>(CxRefineCheck)     n/x
+<Plug>(CxRefineShow)      n
+<Plug>(CxRefineNext)      n
+<Plug>(CxRefinePrevious)  n
+<Plug>(CxRefineApply)     n
+<Plug>(CxRefineDismiss)   n
+<Plug>(CxRefineApplyAll)  n
+<Plug>(CxRefineCancel)    n
+<Plug>(CxRefineClear)     n
+
+==============================================================================
+卡片内键 ~
+
+a  apply     d  dismiss     e  explain (流式写入卡片)
+n  next      p  prev        q / <Esc>  close
+footer 按钮 [a] [d] [e] [q] 支持鼠标左键点击。
+
+==============================================================================
+statusline ~
+
+require("cxrefine").statusline() → "" | "cxRefine …" | "cxRefine N"
+
+==============================================================================
+高亮组 ~
+
+CxRefineGrammar   语法建议下划线 (红 undercurl)
+CxRefineFluency   流畅度建议下划线 (蓝 undercurl)
+CxRefineActive    当前卡片对应的建议 (粗体下划线)
+CxRefineAdd/Del   卡片内插入/删除着色
+CxRefineCard*     卡片窗口配色 (背景按 Normal 亮度混合, 随主题 ColorScheme 刷新)
+
+vim:tw=78:ts=8:noet:ft=help:norl:
