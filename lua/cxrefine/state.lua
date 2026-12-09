@@ -361,6 +361,8 @@ function M.check(bufnr, text, base)
   state.gen = state.gen + 1
   local gen = state.gen
   state.status = "checking"
+  -- 首按无反馈的错觉: 检查是异步的, 这里不发提示用户会以为没生效, 再按一次把首个请求 kill 掉
+  notify(("checking %d bytes …"):format(#text))
 
   state.job = llm.check(text, function(list, skipped, err)
     if not vim.api.nvim_buf_is_valid(bufnr) then
