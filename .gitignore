@@ -1,3 +1,4 @@
 tmp/
 *.cast
 state/
+doc/tags

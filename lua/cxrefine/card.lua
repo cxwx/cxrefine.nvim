@@ -32,10 +32,6 @@ local function st()
   return state
 end
 
-local function notify(msg, level)
-  vim.notify(msg, level or vim.log.levels.INFO, { title = "cxRefine" })
-end
-
 local function kind_title(kind)
   return kind == "fluency" and " cxRefine · Fluency " or " cxRefine · Grammar "
 end
