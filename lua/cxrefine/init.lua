@@ -110,6 +110,9 @@ end
 
 function M.check_visual()
   ensure_setup()
+  if vim.fn.mode():find("^[vV\22]") then
+    vim.cmd("normal! \27")
+  end
   local bufnr = vim.api.nvim_get_current_buf()
   local text, base = M.selection_text()
   if not text then

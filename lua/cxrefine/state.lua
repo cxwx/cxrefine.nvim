@@ -49,10 +49,6 @@ local function offset_to_pos(offs, nlines, byte)
   return row, byte - offs[row]
 end
 
-local function full_text(lines)
-  return table.concat(lines, "\n")
-end
-
 -- ---------- 定位 ----------
 
 -- text 是发给 LLM 的文本, base 是它在缓冲全文里的起始 byte (0-based)
