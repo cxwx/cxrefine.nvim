@@ -140,7 +140,7 @@ local function window_config(s, lines, content_height)
     local anchor_col = sp.col - 1
     local owner_top = owner_pos[1]
     local owner_bottom = owner_top + owner_h
-    local below = owner_bottom - anchor_row - 2
+    local below = owner_bottom - anchor_row - 3
     local above = anchor_row - owner_top - 2
     local place_below = below >= height or (above < height and below >= above)
     local avail = place_below and below or above
@@ -152,7 +152,7 @@ local function window_config(s, lines, content_height)
     cfg = {
       relative = "editor",
       anchor = place_below and "NW" or "SW",
-      row = place_below and anchor_row or anchor_row,
+      row = place_below and (anchor_row + 1) or anchor_row,
       col = col,
       width = width,
       height = height,
